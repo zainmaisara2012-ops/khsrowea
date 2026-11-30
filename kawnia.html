@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المواد الكونية | خسروية</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none!important;user-select:none!important}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0a0f1e;color:#fff;margin:0;padding:20px}
+a{color:#d4af6a;text-decoration:none}
+.subject{background:#11182e;border:1px solid #2a3550;border-radius:16px;padding:18px;margin:16px 0}
+.lesson{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #1e293b;gap:10px}
+.lesson:last-child{border:0}
+.check{width:34px;height:34px;min-width:34px;border-radius:50%;border:2px solid #4ade80;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.check.done{background:#22c55e}
+.progress{height:10px;background:#2a3550;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:#facc15}
+#popup{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:999}
+#popup .box{background:#11182e;border:2px solid #d4af6a;border-radius:20px;padding:30px;text-align:center;max-width:90%;width:360px}
+#popup h2{color:#e8c87e;font-size:26px}
+#popup button{background:#d4af6a;border:0;padding:12px 24px;border-radius:12px;font-weight:800;cursor:pointer}
+</style></head>
+<body oncontextmenu="return false">
+<a href="index.html">← رجوع للرئيسية</a>
+<h1>🌍 المواد الكونية - خسروية</h1>
+<p id="progText"></p><div class="progress"><i id="progBar" style="width:0%"></i></div>
+
+<div class="subject"><h2>📐 الرياضيات - جبر</h2>
+<div class="lesson"><span>مجموعات الأعداد</span><button class="check" data-id="k-math1">✓</button></div>
+<div class="lesson"><span>العبارات الجبرية</span><button class="check" data-id="k-math2">✓</button></div>
+<div class="lesson"><span>المعادلات الجبرية</span><button class="check" data-id="k-math3">✓</button></div>
+<div class="lesson"><span>الترتيب في الأعداد الحقيقية</span><button class="check" data-id="k-math4">✓</button></div>
+<div class="lesson"><span>مفهوم التابع العددي</span><button class="check" data-id="k-math5">✓</button></div>
+<div class="lesson"><span>الخط البياني لتابع</span><button class="check" data-id="k-math6">✓</button></div>
+<div class="lesson"><span>التابع المتزايد والمتناقص</span><button class="check" data-id="k-math7">✓</button></div>
+<div class="lesson"><span>حلول اطراد تابع</span><button class="check" data-id="k-math8">✓</button></div>
+<div class="lesson"><span>الأشعة والمساواة الشعاعية</span><button class="check" data-id="k-math9">✓</button></div>
+<div class="lesson"><span>جمع الأشعة وطرحها</span><button class="check" data-id="k-math10">✓</button></div>
+<div class="lesson"><span>حل معادلة من الدرجة الثانية</span><button class="check" data-id="k-math11">✓</button></div>
+<div class="lesson"><span>تحليل ثلاثي الحدود وإشارته</span><button class="check" data-id="k-math12">✓</button></div>
+<div class="lesson"><span>النسب المثلثية لعدد حقيقي</span><button class="check" data-id="k-math13">✓</button></div>
+<div class="lesson"><span>التوابع الحدودية من الدرجة الثانية</span><button class="check" data-id="k-math14">✓</button></div>
+<div class="lesson"><span>تابع المقلوب</span><button class="check" data-id="k-math15">✓</button></div>
+<div class="lesson"><span>قانون الاحتمال</span><button class="check" data-id="k-math16">✓</button></div>
+<div class="lesson"><span>عناصر الاحتمال</span><button class="check" data-id="k-math17">✓</button></div>
+</div>
+
+<div class="subject"><h2>📐 الرياضيات - هندسة</h2>
+<div class="lesson"><span>التحويلات المألوفة</span><button class="check" data-id="k-geo1">✓</button></div>
+<div class="lesson"><span>أثر التحويلات على الأشكال</span><button class="check" data-id="k-geo2">✓</button></div>
+<div class="lesson"><span>الخواص المشتركة للتحويلات</span><button class="check" data-id="k-geo3">✓</button></div>
+<div class="lesson"><span>التلاقي والتوازي في الفراغ</span><button class="check" data-id="k-geo4">✓</button></div>
+<div class="lesson"><span>التماثل في الفراغ</span><button class="check" data-id="k-geo5">✓</button></div>
+<div class="lesson"><span>التعامد في الفراغ</span><button class="check" data-id="k-geo6">✓</button></div>
+<div class="lesson"><span>الارتباط الخطي لشعاعين</span><button class="check" data-id="k-geo7">✓</button></div>
+<div class="lesson"><span>ضرب شعاع بعدد حقيقي</span><button class="check" data-id="k-geo8">✓</button></div>
+<div class="lesson"><span>معادلة مستقيم</span><button class="check" data-id="k-geo9">✓</button></div>
+<div class="lesson"><span>المستقيم الحقيقي والدائرة المثلثية</span><button class="check" data-id="k-geo10">✓</button></div>
+<div class="lesson"><span>الدائرة</span><button class="check" data-id="k-geo11">✓</button></div>
+<div class="lesson"><span>القطع المكافئ</span><button class="check" data-id="k-geo12">✓</button></div>
+<div class="lesson"><span>القطع الناقص</span><button class="check" data-id="k-geo13">✓</button></div>
+<div class="lesson"><span>القطع الزائد</span><button class="check" data-id="k-geo14">✓</button></div>
+</div>
+
+<div class="subject"><h2>⚛️ الفيزياء - 20 درس</h2>
+<div class="lesson"><span>الحركة</span><button class="check" data-id="k-phy1">✓</button></div>
+<div class="lesson"><span>الحركة المستقيمة</span><button class="check" data-id="k-phy2">✓</button></div>
+<div class="lesson"><span>الحركة النسبية</span><button class="check" data-id="k-phy3">✓</button></div>
+<div class="lesson"><span>قوانين نيوتن وتطبيقاتها</span><button class="check" data-id="k-phy4">✓</button></div>
+<div class="lesson"><span>العمل والاستطاعة</span><button class="check" data-id="k-phy5">✓</button></div>
+<div class="lesson"><span>التوتر السطحي</span><button class="check" data-id="k-phy6">✓</button></div>
+<div class="lesson"><span>اللزوجة</span><button class="check" data-id="k-phy7">✓</button></div>
+<div class="lesson"><span>الحرارة والطاقة</span><button class="check" data-id="k-phy8">✓</button></div>
+<div class="lesson"><span>الحرارة الكتلية</span><button class="check" data-id="k-phy9">✓</button></div>
+<div class="lesson"><span>الكهرباء الساكنة</span><button class="check" data-id="k-phy10">✓</button></div>
+<div class="lesson"><span>حقل كهربائي</span><button class="check" data-id="k-phy11">✓</button></div>
+<div class="lesson"><span>الكمون</span><button class="check" data-id="k-phy12">✓</button></div>
+<div class="lesson"><span>فرق الكمون</span><button class="check" data-id="k-phy13">✓</button></div>
+<div class="lesson"><span>التيار الكهربائي المستمر</span><button class="check" data-id="k-phy14">✓</button></div>
+<div class="lesson"><span>الضوء واللون</span><button class="check" data-id="k-phy15">✓</button></div>
+<div class="lesson"><span>انعكاس الضوء والمرايا</span><button class="check" data-id="k-phy16">✓</button></div>
+<div class="lesson"><span>انكسار الضوء</span><button class="check" data-id="k-phy17">✓</button></div>
+<div class="lesson"><span>العدسات</span><button class="check" data-id="k-phy18">✓</button></div>
+<div class="lesson"><span>الصفيحة متوازية الوجهين</span><button class="check" data-id="k-phy19">✓</button></div>
+<div class="lesson"><span>الموشور</span><button class="check" data-id="k-phy20">✓</button></div>
+</div>
+
+<div class="subject"><h2>🧪 الكيمياء</h2>
+<div class="lesson"><span>الدرس 1 - الكيمياء</span><button class="check" data-id="k-chem1">✓</button></div>
+<div class="lesson"><span>الدرس 2 - الكيمياء</span><button class="check" data-id="k-chem2">✓</button></div>
+<div class="lesson"><span>الدرس 3 - الكيمياء</span><button class="check" data-id="k-chem3">✓</button></div>
+</div>
+
+<div class="subject"><h2>🧬 الأحياء</h2>
+<div class="lesson"><span>الدرس 1 - الأحياء</span><button class="check" data-id="k-bio1">✓</button></div>
+<div class="lesson"><span>الدرس 2 - الأحياء</span><button class="check" data-id="k-bio2">✓</button></div>
+<div class="lesson"><span>الدرس 3 - الأحياء</span><button class="check" data-id="k-bio3">✓</button></div>
+</div>
+
+<div class="subject"><h2>📝 اللغة العربية</h2>
+<div class="lesson"><span>الدرس 1 - عربي</span><button class="check" data-id="k-ar1">✓</button></div>
+<div class="lesson"><span>الدرس 2 - عربي</span><button class="check" data-id="k-ar2">✓</button></div>
+<div class="lesson"><span>الدرس 3 - عربي</span><button class="check" data-id="k-ar3">✓</button></div>
+</div>
+
+<div class="subject"><h2>🇬🇧 اللغة الانكليزية - كتابين</h2>
+<div class="lesson"><span>الكتاب الأول - الدرس 1</span><button class="check" data-id="k-en1">✓</button></div>
+<div class="lesson"><span>الكتاب الأول - الدرس 2</span><button class="check" data-id="k-en2">✓</button></div>
+<div class="lesson"><span>الكتاب الثاني - الدرس 1</span><button class="check" data-id="k-en3">✓</button></div>
+</div>
+
+<div class="subject"><h2>🇫🇷 اللغة الفرنسية</h2>
+<div class="lesson"><span>الدرس 1 - فرنسي</span><button class="check" data-id="k-fr1">✓</button></div>
+<div class="lesson"><span>الدرس 2 - فرنسي</span><button class="check" data-id="k-fr2">✓</button></div>
+</div>
+
+<div class="subject"><h2>🤔 الفلسفة</h2>
+<div class="lesson"><span>معنى الفلسفة ونشأتها</span><button class="check" data-id="k-phil1">✓</button></div>
+<div class="lesson"><span>الفلسفة ظاهرة إنسانية</span><button class="check" data-id="k-phil2">✓</button></div>
+<div class="lesson"><span>مهارات التفلسف</span><button class="check" data-id="k-phil3">✓</button></div>
+<div class="lesson"><span>وظيفة الفلسفة</span><button class="check" data-id="k-phil4">✓</button></div>
+<div class="lesson"><span>أنماط التفكير</span><button class="check" data-id="k-phil5">✓</button></div>
+<div class="lesson"><span>مصادرة المعرفة</span><button class="check" data-id="k-phil6">✓</button></div>
+<div class="lesson"><span>أنماط فاسدة للمعرفة</span><button class="check" data-id="k-phil7">✓</button></div>
+<div class="lesson"><span>الأنا والآخر</span><button class="check" data-id="k-phil8">✓</button></div>
+<div class="lesson"><span>الفضيلة</span><button class="check" data-id="k-phil9">✓</button></div>
+<div class="lesson"><span>الجماعات البشرية</span><button class="check" data-id="k-phil10">✓</button></div>
+<div class="lesson"><span>مبادئ علم الاجتماع</span><button class="check" data-id="k-phil11">✓</button></div>
+<div class="lesson"><span>المجتمع ومكوناته</span><button class="check" data-id="k-phil12">✓</button></div>
+<div class="lesson"><span>التواصل بين الجماعات</span><button class="check" data-id="k-phil13">✓</button></div>
+<div class="lesson"><span>نشأة علم النفس</span><button class="check" data-id="k-phil14">✓</button></div>
+<div class="lesson"><span>مرحلة الطفولة</span><button class="check" data-id="k-phil15">✓</button></div>
+<div class="lesson"><span>مرحلة المراهقة</span><button class="check" data-id="k-phil16">✓</button></div>
+<div class="lesson"><span>مرحلة الرشد</span><button class="check" data-id="k-phil17">✓</button></div>
+<div class="lesson"><span>اعرف مهنتك بنفسك</span><button class="check" data-id="k-phil18">✓</button></div>
+<div class="lesson"><span>الآثار المادية والنفسية للحرب</span><button class="check" data-id="k-phil19">✓</button></div>
+</div>
+
+<div id="popup"><div class="box"><div style="font-size:60px">🎉</div><h2 id="cheerTitle">أحسنت!</h2><p id="cheerText"></p><button onclick="closePopup()">تابع 💪</button></div></div>
+<script>
+const cheers=["أحسنت! أنت بطل 💪","عظيم! استمر هيك 🔥","ممتاز! خطوة جديدة نحو التفوق ⭐","رائع! أنت قدها 👏","برافو! فخورين فيك 🏆","ما شاء الله! تقدم رائع ✨","أنت أقرب للحلم كل يوم 🎯","استمر! النجاح بانتظارك 🚀"];
+let done=JSON.parse(localStorage.getItem('khusrawiya_done')||'[]');
+function update(){document.querySelectorAll('.check').forEach(b=>{if(done.includes(b.dataset.id))b.classList.add('done')});let all=document.querySelectorAll('.check').length;let c=document.querySelectorAll('.check.done').length;document.getElementById('progBar').style.width=(all?Math.round(c/all*100):0)+'%';document.getElementById('progText').textContent='أنجزت '+c+' من '+all+' درس';}
+function closePopup(){document.getElementById('popup').style.display='none'}
+document.querySelectorAll('.check').forEach(b=>{b.addEventListener('click',()=>{let id=b.dataset.id;if(done.includes(id)){done=done.filter(x=>x!==id);b.classList.remove('done')}else{done.push(id);b.classList.add('done');document.getElementById('cheerTitle').textContent=cheers[Math.floor(Math.random()*cheers.length)];document.getElementById('cheerText').textContent='أنهيت: '+b.parentElement.querySelector('span').textContent;document.getElementById('popup').style.display='flex'}localStorage.setItem('khusrawiya_done',JSON.stringify(done));update()})});
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('copy',e=>e.preventDefault());
+update();
+</script>
+</body>
+  </html>

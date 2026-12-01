@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>خسروية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:none!important}
+body{font-family:Tahoma,Arial,sans-serif;background:#0a0f1e;color:#fff;-webkit-user-select:none;user-select:none}
+nav{background:#0a0f1e;border-bottom:1px solid #c9a86a;padding:14px 5%;overflow:hidden}
+nav .logo{float:right;font-weight:bold;color:#d4af6a;font-size:22px}
+nav .links{float:left;padding-top:4px}
+nav .links a{margin:0 7px;font-size:14px;font-weight:bold;color:#fff;text-decoration:none}
+.header{text-align:center;padding:28px 5% 18px}
+.header h1{font-size:30px;color:#e8c87e}
+.header p{color:#cbd5e1;margin-top:8px;line-height:1.8}
+.top{display:flex;gap:10px;margin:0 5% 14px}
+.top div{flex:1;background:#11182e;border:1px solid #c9a86a;border-radius:16px;padding:18px;text-align:center;cursor:pointer}
+.top div b{display:block;font-size:18px;margin-bottom:4px}
+.top div span{color:#94a3b8;font-size:13px}
+.card{background:#11182e;border:1px solid #2a3550;border-radius:16px;margin:0 5% 14px;padding:20px}
+.card h2{font-size:21px;margin-bottom:12px}
+.btns{display:flex;gap:10px}
+.btn{flex:1;text-align:center;background:#1e293b;color:#fff;padding:13px 5px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;border:1px solid #334155}
+.btn.gold{background:#c9a86a;color:#0a0f1e;border-color:#c9a86a}
+.section{display:none;background:#0f172a;border:1px solid #2a3550;border-radius:12px;margin:0 5% 14px;padding:16px;line-height:1.9}
+.section.open{display:block}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px;line-height:1.8}
+footer b{color:#d4af6a}
+.clear{clear:both}
+</style>
+</head>
+<body>
+<nav><div class="logo">خسروية</div><div class="links"><a href="index.html">الرئيسية</a></div><div class="clear"></div></nav>
+<div class="header"><h1>خسروية 📚</h1><p>اختار صفك، بعدين اختار كونية ولا شرعية</p></div>
+<div class="top">
+<div onclick="toggle('prog')"><b>📅 البرنامج</b><span>برنامج الدروس والدوام</span></div>
+<div onclick="toggle('ach')"><b>🏆 الانجاز</b><span>انجازك وتقدمك</span></div>
+</div>
+<div id="prog" class="section"><b style="color:#e8c87e">📅 البرنامج</b><br>السبت - الخميس: دوام<br>اكتبلي برنامجك وانا بحطو هون بالتفصيل</div>
+<div id="ach" class="section"><b style="color:#e8c87e">🏆 الانجاز</b><br>انجازك اليوم: 0%<br>كبوس على الدرس اللي خلصتو مشان يزيد انجازك</div>
+<div class="card"><h2>📚 السابع</h2><div class="btns"><div class="btn gold" onclick="location.href='kawnia-7.html'">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 الثامن</h2><div class="btns"><div class="btn" onclick="alert('قريبا')">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 التاسع</h2><div class="btns"><div class="btn" onclick="alert('قريبا')">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 العاشر - علمي</h2><div class="btns"><div class="btn gold" onclick="location.href='kawnia.html'">🌍 كونية</div><div class="btn gold" onclick="location.href='shar3ia.html'">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 العاشر - أدبي</h2><div class="btns"><div class="btn" onclick="alert('قريبا')">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 الحادي عشر - علمي</h2><div class="btns"><div class="btn" onclick="alert('قريبا')">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 الحادي عشر - أدبي</h2><div class="btns"><div class="btn" onclick="alert('قريبا')">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 البكالوريا - علمي</h2><div class="btns"><div class="btn" onclick="alert('قريبا')">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<div class="card"><h2>📚 البكالوريا - أدبي</h2><div class="btns"><div class="btn" onclick="alert('قريبا')">🌍 كونية</div><div class="btn" onclick="alert('قريبا')">🕌 شرعية</div></div></div>
+<footer>جميع الحقوق محفوظة © 2026 خسروية<br><b>عمل المبرمج محمد زين قباني</b></footer>
+<script>function toggle(id){var e=document.getElementById(id);e.classList.toggle('open');}</script>
+</body>
+</html>

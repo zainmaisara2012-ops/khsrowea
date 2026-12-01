@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>خسروية</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui;-webkit-tap-highlight-color:transparent;outline:none!important;-webkit-touch-callout:none}
+html,body{-webkit-user-select:none;user-select:none}
+a,button,.card{outline:none!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:#0f172a;color:#fff;padding-bottom:30px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #1e293b;position:sticky;top:0;background:#0f172a;z-index:10}
+.top b{font-size:22px;color:#eab308}
+.top a{color:#d6b25e;text-decoration:none;margin:0 7px;font-size:14px;cursor:pointer}
+.center{text-align:center;padding:25px 16px 10px}
+.center h1{font-size:32px;color:#eab308;margin:0}
+.center p{color:#94a3b8;margin:8px 0;line-height:1.8}
+.search{width:calc(100% - 32px);margin:10px 16px;padding:14px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;outline:none}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:22px 14px;margin:14px 16px;text-align:center;cursor:pointer}
+.card h2{margin:0 0 10px;font-size:22px}
+.card p{margin:4px 0;color:#94a3b8;line-height:1.8}
+.btn-program{background:#0ea5e9;border:0;color:#fff;width:calc(100% - 32px);margin:14px 16px;padding:16px;border-radius:16px;font-size:18px;font-weight:800;cursor:pointer}
+.btn-back{background:#334155;border:0;color:#fff;padding:11px 18px;border-radius:10px;cursor:pointer;margin:14px 16px}
+.section{display:none;padding:0 0 20px}
+.sub{background:#1e293b;border:1px solid #334155;border-radius:16px;margin:12px 16px;padding:16px}
+.sub h3{margin:0 0 12px;color:#eab308}
+.lesson{background:#0f172a;padding:13px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lesson span{font-size:15px}
+.lesson button{background:#22c55e;border:0;color:#fff;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;white-space:nowrap}
+.footer{text-align:center;color:#64748b;font-size:13px;padding:20px 10px;line-height:1.8}
+.footer b{color:#eab308}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div>
+<a onclick="goHome()">الرئيسية</a>
+<a onclick="openSharia()">الشرعية</a>
+<a onclick="openKawniya()">الكونية</a>
+<a href="schedule.html" style="color:#38bdf8;font-weight:800">📅 برنامجي</a>
+</div>
+<b>خسروية</b>
+</div>
+
+<!-- الرئيسية -->
+<div id="home">
+<div class="center">
+<h1>🌍 خسروية 🕌</h1>
+<p>كل موادك بمكان واحد<br>كبوس على القسم مشان تفتح دروسك</p>
+</div>
+<input class="search" id="searchInput" oninput="doSearch()" placeholder="🔍 دور على درس... مثلا فقه، جبر، فيزياء">
+<div id="searchResult"></div>
+<div class="card" onclick="openSharia()">
+<h2>🕌 المواد الشرعية</h2>
+<p>فقه - أصول فقه - تجويد - سيرة - فن حوار - عقيدة - حديث - تفسير</p>
+<p>68 درس</p>
+</div>
+<div class="card" onclick="openKawniya()">
+<h2>المواد الكونية 🌍</h2>
+<p>جبر - هندسة - فيزياء - كيمياء - علوم - فرنسي - فلسفة - عربي - إنجليزي - تاريخ - جغرافيا</p>
+<p>209 درس</p>
+</div>
+<button class="btn-program" onclick="location.href='schedule.html'">📅 برنامجي أنا</button>
+</div>
+
+<!-- الشرعية -->
+<div id="shariaPage" class="section">
+<button class="btn-back" onclick="goHome()">⬅ رجوع</button>
+<div class="center"><h1>🕌 المواد الشرعية</h1><p>68 درس - اختار المادة</p></div>
+<div id="shariaList"></div>
+</div>
+
+<!-- الكونية -->
+<div id="kawniyaPage" class="section">
+<button class="btn-back" onclick="goHome()">⬅ رجوع</button>
+<div class="center"><h1>المواد الكونية 🌍</h1><p>209 درس - اختار المادة</p></div>
+<div id="kawniyaList"></div>
+</div>
+
+<div class="footer">
+جميع الحقوق محفوظة © 2026 خسروية<br>
+<b>عمل المبرمج محمد زين قباني</b>
+</div>
+
+<script>
+var shariaData = [
+{title:"فقه", lessons:["الطهارة","الصلاة","الزكاة","الصيام","الحج","البيوع","النكاح","المواريث"]},
+{title:"أصول فقه", lessons:["مقدمة أصول الفقه","الأدلة الشرعية","القرآن الكريم","السنة النبوية","الإجماع والقياس","الاجتهاد والتقليد"]},
+{title:"تجويد", lessons:["مخارج الحروف","أحكام النون الساكنة","أحكام الميم الساكنة","المدود","أحكام الراء","الوقف والابتداء"]},
+{title:"سيرة", lessons:["ولادة النبي","البعثة","الهجرة","غزوة بدر","غزوة أحد","فتح مكة","وفاة النبي"]},
+{title:"فن حوار", lessons:["آداب الحوار","الإقناع","الرد على الشبهات","الحوار مع المخالف","لغة الجسد"]},
+{title:"عقيدة", lessons:["أركان الإيمان","التوحيد","أسماء الله وصفاته","اليوم الآخر","القضاء والقدر"]},
+{title:"حديث", lessons:["مصطلح الحديث","الحديث الصحيح","الحديث الحسن","الحديث الضعيف","رواة الحديث"]},
+{title:"تفسير", lessons:["سورة الفاتحة","سورة البقرة","سورة يس","سورة الكهف","أسباب النزول"]}
+];
+var kawniyaData = [
+{title:"جبر", lessons:["المعادلات","المتراجحات","الدوال","المتتاليات","اللوغاريتم","الاحتمالات"]},
+{title:"هندسة", lessons:["المثلثات","الدائرة","المساحات","الحجوم","التشابه","فيثاغورس"]},
+{title:"فيزياء", lessons:["الحركة","القوى","الطاقة","الكهرباء","المغناطيس","الضوء","الحرارة"]},
+{title:"كيمياء", lessons:["الذرة","الجدول الدوري","التفاعلات","الأحماض والأسس","العضوية","المحاليل"]},
+{title:"علوم", lessons:["الخلية","جسم الإنسان","النبات","البيئة","التربة","الماء والهواء"]},
+{title:"فرنسي", lessons:["الحروف والنطق","الأفعال","القواعد","المحادثة","النصوص","الترجمة"]},
+{title:"فلسفة", lessons:["مقدمة فلسفة","المنطق","المعرفة","الأخلاق","فلاسفة كبار"]},
+{title:"عربي", lessons:["النحو","الصرف","البلاغة","الأدب","النصوص","التعبير","الإملاء"]},
+{title:"إنجليزي", lessons:["الأزمنة","القواعد","الكلمات","المحادثة","القراءة","الكتابة"]},
+{title:"تاريخ", lessons:["الحضارات القديمة","الدولة الأموية","الدولة العباسية","العثمانيين","التاريخ الحديث"]},
+{title:"جغرافيا", lessons:["الخرائط","المناخ","السكان","الموارد","سوريا","العالم العربي"]}
+];
+function buildList(data, elId){
+var html = "";
+for(var i=0;i<data.length;i++){
+html += '<div class="sub"><h3>'+data[i].title+'</h3>';
+for(var j=0;j<data[i].lessons.length;j++){
+html += '<div class="lesson"><span>'+data[i].title+' - '+data[i].lessons[j]+'</span><button onclick="alert(\'فتح درس: '+data[i].lessons[j]+'\')">فتح 📖</button></div>';
+}
+html += '</div>';
+}
+document.getElementById(elId).innerHTML = html;
+}
+buildList(shariaData, 'shariaList');
+buildList(kawniyaData, 'kawniyaList');
+function goHome(){
+document.getElementById('home').style.display='block';
+document.getElementById('shariaPage').style.display='none';
+document.getElementById('kawniyaPage').style.display='none';
+window.scrollTo(0,0);
+}
+function openSharia(){
+document.getElementById('home').style.display='none';
+document.getElementById('shariaPage').style.display='block';
+document.getElementById('kawniyaPage').style.display='none';
+window.scrollTo(0,0);
+}
+function openKawniya(){
+document.getElementById('home').style.display='none';
+document.getElementById('shariaPage').style.display='none';
+document.getElementById('kawniyaPage').style.display='block';
+window.scrollTo(0,0);
+}
+function doSearch(){
+var q = document.getElementById('searchInput').value.trim();
+var box = document.getElementById('searchResult');
+if(q.length < 2){box.innerHTML="";return;}
+var all = shariaData.concat(kawniyaData);
+var out = "";
+for(var i=0;i<all.length;i++){
+for(var j=0;j<all[i].lessons.length;j++){
+if(all[i].lessons[j].includes(q) || all[i].title.includes(q)){
+out += '<div class="lesson" style="margin:8px 16px"><span>'+all[i].title+' - '+all[i].lessons[j]+'</span><button>فتح</button></div>';
+}
+}
+}
+box.innerHTML = out || '<p style="text-align:center;color:#94a3b8">ما لقيت شي بهالاسم</p>';
+}
+</script>
+</body>
+</html>

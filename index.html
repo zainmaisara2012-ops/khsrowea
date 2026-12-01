@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>خسروية</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0a0f1e">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:none!important;-webkit-touch-callout:none}
+body{font-family:Tahoma,Arial,sans-serif;background:#0a0f1e;color:#fff;-webkit-user-select:none;user-select:none}
+a{color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none!important}
+button{outline:none!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+nav{background:#0a0f1e;border-bottom:1px solid #c9a86a;padding:14px 5%;overflow:hidden}
+nav .logo{float:right;font-weight:bold;color:#d4af6a;font-size:22px}
+nav .links{float:left;padding-top:4px}
+nav .links a{margin:0 7px;font-size:14px;font-weight:bold}
+nav .links a.active{color:#d4af6a}
+.header{text-align:center;padding:24px 5%}
+.header h1{font-size:28px;color:#e8c87e}
+.header p{color:#cbd5e1;margin-top:8px;line-height:1.8}
+.box{background:#11182e;border:1px solid #2a3550;border-radius:14px;margin:16px 5%;padding:16px;overflow:hidden;text-align:center}
+.box b{font-size:26px;color:#4ade80}
+.box span{color:#94a3b8;font-size:13px}
+.card{background:#11182e;border:1px solid #2a3550;border-radius:16px;margin:0 5% 14px;padding:20px;text-align:center;cursor:pointer}
+.card h2{font-size:21px;margin-bottom:10px}
+.card p{color:#94a3b8;line-height:1.8;font-size:14px}
+.btn-program{display:block;width:90%;margin:14px 5%;background:#0ea5e9;color:#fff;border:0;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px;line-height:1.8}
+footer b{color:#d4af6a}
+.clear{clear:both}
+</style>
+</head>
+<body>
+<nav><div class="logo">خسروية</div><div class="links"><a href="index.html" class="active">الرئيسية</a><a href="shar3ia.html">الشرعية</a><a href="kawnia.html">الكونية</a></div><div class="clear"></div></nav>
+<div class="header"><h1>🌍 خسروية 🕌</h1><p>كل موادك بمكان واحد<br>كبوس على القسم مشان تفتح دروسك</p></div>
+<div class="box"><b id="totalDone">0</b><br><span>⭐ <span id="points">0</span> نقطة | ✅ <span id="doneCount">0</span> درس خلصتو | 📝 <span id="noteCount">0</span> ملاحظة</span></div>
+<div class="card" onclick="location.href='shar3ia.html'">
+<h2>🕌 المواد الشرعية</h2>
+<p>فقه - أصول فقه - تجويد - سيرة - فن حوار - عقيدة - حديث - تفسير<br>71 درس</p>
+</div>
+<div class="card" onclick="location.href='kawnia.html'">
+<h2>المواد الكونية 🌍</h2>
+<p>جبر - هندسة - فيزياء - كيمياء - علوم - فرنسي - فلسفة - عربي - إنجليزي<br>209 درس</p>
+</div>
+<button class="btn-program" onclick="location.href='schedule.html'">📅 برنامجي أنا</button>
+<footer>جميع الحقوق محفوظة © 2026 خسروية<br><b>عمل المبرمج محمد زين قباني</b></footer>
+<script>
+var done=[];var notes={};
+try{done=JSON.parse(localStorage.getItem('khusrawiya_done')||'[]');}catch(e){done=[];}
+try{notes=JSON.parse(localStorage.getItem('khusrawiya_notes')||'{}');}catch(e){notes={};}
+document.getElementById('doneCount').innerHTML=done.length;
+document.getElementById('totalDone').innerHTML=done.length+' درس مخلص';
+document.getElementById('points').innerHTML=done.length*10;
+var nc=0;for(var k in notes){if(notes[k]&&notes[k]!=='')nc++;}
+document.getElementById('noteCount').innerHTML=nc;
+</script>
+</body>
+</html>

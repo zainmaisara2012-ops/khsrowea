@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامجي</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#052e16;color:#fff;padding:16px;text-align:center}
+.card{background:#fff;color:#111827;border-radius:20px;padding:18px;max-width:480px;margin:10px auto;text-align:right}
+.day{font-size:22px;font-weight:900;text-align:center}
+.date{color:#16a34a;font-weight:800;text-align:center;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #e5e7eb}
+.row span{width:70px;font-weight:800;white-space:nowrap}
+.row input{flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.btn{padding:13px 18px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;cursor:pointer}
+.save{width:100%;background:#0ea5e9;margin-top:12px}
+</style>
+</head>
+<body>
+<h2>📅 برنامجي أنا</h2>
+<p style="opacity:.8">اكتب موادك انت، بتنحفظ على موبايلك بس</p>
+<div id="box"></div>
+<div style="display:flex;gap:10px;justify-content:center;margin-top:10px">
+<button class="btn" onclick="change(-1)">◀️ قبل</button>
+<button class="btn" style="background:#64748b" onclick="location.href='index.html'">🏠 رجوع</button>
+<button class="btn" onclick="change(1)">بعد ▶️</button>
+</div>
+<script>
+var times=["2 - 3","3 - 4","4 - 5","5 - 6","6 - 7","7 - 8","8 - 9"];
+var dayNames=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+// نحول يوم اليوم لترتيبنا - السبت = 0
+var todayJS=new Date().getDay(); // 0=احد ... 6=سبت
+var idx = todayJS==6 ? 0 : todayJS+1;
+if(idx>6) idx=0;
+
+function getSaved(){
+  try{ return JSON.parse(localStorage.getItem('myProgram')||'{}'); }catch(e){ return {}; }
+}
+function show(){
+  var saved=getSaved();
+  var d=new Date();
+  // نحسب تاريخ هاد اليوم بالاسبوع
+  var diff = idx - (todayJS==6?0:todayJS+1);
+  d.setDate(d.getDate()+diff);
+  var dateStr=d.toLocaleDateString('ar-SY',{day:'numeric',month:'long',year:'numeric'});
+  var html=`<div class="card"><div class="day">${dayNames[idx]}</div><div class="date">📅 ${dateStr}</div>`;
+  times.forEach((t,i)=>{
+    var val=(saved[idx]&&saved[idx][i])||'';
+    html+=`<div class="row"><span>🕑 ${t}</span><input id="inp${i}" value="${val}" placeholder="اكتب المادة هون..."></div>`;
+  });
+  html+=`<button class="btn save" onclick="save()">💾 حفظ برنامجي</button><p id="msg" style="text-align:center;color:#16a34a;font-weight:800"></p></div>`;
+  document.getElementById('box').innerHTML=html;
+}
+function save(){
+  var saved=getSaved();
+  saved[idx]=[];
+  times.forEach((t,i)=>{ saved[idx][i]=document.getElementById('inp'+i).value; });
+  localStorage.setItem('myProgram',JSON.stringify(saved));
+  document.getElementById('msg').textContent='✅ تم الحفظ على موبايلك';
+}
+function change(n){ idx=(idx+n+7)%7; show(); }
+show();
+</script>
+</body>
+</html>

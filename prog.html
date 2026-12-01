@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>برنامجي - خسروية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent!important;outline:none!important;box-shadow:none!important}
+html,body{-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+body{font-family:Tahoma,Arial,sans-serif;background:#0a0f1e;color:#fff;padding-bottom:20px}
+nav{background:#0a0f1e;border-bottom:1px solid #c9a86a;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-weight:bold;color:#d4af6a;font-size:24px}
+nav .links a{font-size:14px;font-weight:bold;color:#d4af6a;text-decoration:none}
+.header{text-align:center;padding:24px 5% 10px}
+.header h1{font-size:28px;color:#e8c87e}
+.prog-row{background:#11182e;border:1px solid #2a3550;border-radius:14px;margin:0 5% 10px;padding:14px}
+.prog-row b{color:#e8c87e}
+.prog-row input{width:100%;background:#0a0f1e;border:1px solid #334155;color:#fff;padding:12px;border-radius:8px;margin-top:8px;font-family:Tahoma;font-size:14px}
+.save-btn{display:block;margin:14px 5%;width:90%;background:#c9a86a;color:#0a0f1e;border:none;padding:14px;border-radius:12px;font-weight:bold;cursor:pointer;font-family:Tahoma;font-size:16px}
+.back{display:inline-block;margin:0 5% 14px;background:#1e293b;color:#fff;padding:9px 16px;border-radius:10px;text-decoration:none}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+footer b{color:#d4af6a}
+</style>
+</head>
+<body>
+<nav><div class="links"><a href="index.html">الرئيسية</a></div><div class="logo">خسروية</div></nav>
+<div class="header"><h1>📅 برنامجي</h1><p>اكتب برنامجك، بينحفظ عندك</p></div>
+<a class="back" href="index.html">← رجوع</a>
+<div class="prog-row"><b>السبت</b><input id="sat" placeholder="اكتب برنامج السبت هون..."></div>
+<div class="prog-row"><b>الأحد</b><input id="sun" placeholder="اكتب برنامج الأحد هون..."></div>
+<div class="prog-row"><b>الاثنين</b><input id="mon" placeholder="اكتب برنامج الاثنين هون..."></div>
+<div class="prog-row"><b>الثلاثاء</b><input id="tue" placeholder="اكتب برنامج الثلاثاء هون..."></div>
+<div class="prog-row"><b>الأربعاء</b><input id="wed" placeholder="اكتب برنامج الأربعاء هون..."></div>
+<div class="prog-row"><b>الخميس</b><input id="thu" placeholder="اكتب برنامج الخميس هون..."></div>
+<div class="prog-row"><b>الجمعة</b><input id="fri" placeholder="اكتب برنامج الجمعة هون..."></div>
+<button class="save-btn" onclick="saveProg()">💾 حفظ البرنامج</button>
+<p id="progSaved" style="text-align:center;color:#22c55e;display:none">تم الحفظ ✅</p>
+<footer>جميع الحقوق محفوظة © 2026 خسروية<br><b>عمل المبرمج محمد زين قباني</b></footer>
+<script>
+function saveProg(){['sat','sun','mon','tue','wed','thu','fri'].forEach(function(k){localStorage.setItem('prog_'+k,document.getElementById(k).value)});document.getElementById('progSaved').style.display='block';}
+['sat','sun','mon','tue','wed','thu','fri'].forEach(function(k){var v=localStorage.getItem('prog_'+k);if(v)document.getElementById(k).value=v;});
+</script>
+</body>
+</html>

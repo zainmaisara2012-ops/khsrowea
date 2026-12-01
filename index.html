@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>خسروية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent!important;outline:none!important;box-shadow:none!important;-webkit-touch-callout:none!important}
+html,body{-webkit-user-select:none;user-select:none}
+body{font-family:Tahoma,Arial,sans-serif;background:#0a0f1e;color:#fff;padding-bottom:20px}
+nav{background:#0a0f1e;border-bottom:1px solid #c9a86a;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-weight:bold;color:#d4af6a;font-size:24px}
+nav .links{display:flex;gap:14px}
+nav .links a{font-size:14px;font-weight:bold;color:#d4af6a;text-decoration:none}
+.header{text-align:center;padding:28px 5% 10px}
+.header h1{font-size:32px;color:#e8c87e}
+.header p{color:#cbd5e1;margin-top:10px;line-height:1.9;font-size:15px}
+.prog-box{background:#11182e;border:1px solid #c9a86a;border-radius:16px;margin:14px 5%;padding:16px;text-align:center}
+.bar{height:12px;background:#1e293b;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:#c9a86a;width:0%}
+.card{display:block;background:#11182e;border:1px solid #2a3550;border-radius:16px;margin:0 5% 14px;padding:24px 16px;text-align:center;cursor:pointer;color:#fff;text-decoration:none}
+.card h2{font-size:22px;margin-bottom:8px}
+.card p{color:#94a3b8;line-height:1.9;font-size:14px}
+.card.prog{border-color:#c9a86a}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px;line-height:1.8}
+footer b{color:#d4af6a}
+</style>
+</head>
+<body>
+<nav><div class="links"><a href="index.html">الرئيسية</a><a href="shar3ia.html">الشرعية</a><a href="kawnia.html">الكونية</a></div><div class="logo">خسروية</div></nav>
+<div class="header"><h1>🌍 خسروية 🕌</h1><p>كل موادك بمكان واحد<br>كبوس على القسم مشان تفتح دروسك</p></div>
+<div class="prog-box"><b>🏆 إنجازاتي</b><p id="mot">يلا بلش، أول خطوة هي أهم خطوة 💪</p><div class="bar"><i id="bar"></i></div><p id="pctText">خلصت 0 من 79 درس - 0 من 100</p></div>
+
+<a class="card" href="shar3ia.html"><h2>🕌 المواد الشرعية</h2><p>فقه - أصول فقه - تجويد - سيرة - فن حوار<br>41 درس</p></a>
+<a class="card" href="kawnia.html"><h2>🌍 المواد الكونية</h2><p>جبر - هندسة - فيزياء - كيمياء - علوم - فرنسي - فلسفة - عربي - إنجليزي<br>38 درس</p></a>
+<a class="card prog" href="prog.html"><h2>📅 برنامجي</h2><p>اكتب برنامجك الأسبوعي هون<br>كبوس لتفتح البرنامج</p></a>
+
+<footer>جميع الحقوق محفوظة © 2026 خسروية<br><b>عمل المبرمج محمد زين قباني</b></footer>
+<script>
+var total=0,done=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('done_')===0){total++;if(localStorage.getItem(k)==='1')done++;}}
+var pct=total?Math.round(done/total*100):0;
+document.getElementById('bar').style.width=pct+'%';
+document.getElementById('pctText').textContent='خلصت '+done+' من '+total+' درس - '+pct+' من 100';
+var m='يلا بلش، أول خطوة هي أهم خطوة 💪';if(pct>=25)m='عاش يا بطل، كمل، انت قدها 💪';if(pct>=50)m='نص الطريق! ما ضل شي، كمل 🔥';if(pct>=75)m='قربت تخلص، فخورين فيك 🏆';if(pct>=100&&total>0)m='وحش! خلصتن كلهن 🎉';
+document.getElementById('mot').textContent=m;
+</script>
+</body>
+</html>

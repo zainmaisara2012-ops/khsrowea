@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>الشرعية - العاشر علمي</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:none!important}
+body{font-family:Tahoma,Arial,sans-serif;background:#0a0f1e;color:#fff}
+nav{background:#0a0f1e;border-bottom:1px solid #c9a86a;padding:14px 5%;overflow:hidden}
+nav .logo{float:right;font-weight:bold;color:#d4af6a;font-size:22px}
+nav .links{float:left;padding-top:4px}
+nav .links a{margin:0 7px;font-size:14px;font-weight:bold;color:#fff;text-decoration:none}
+.header{text-align:center;padding:24px 5%}
+.header h1{font-size:28px;color:#e8c87e}
+.header p{color:#cbd5e1;margin-top:8px;line-height:1.8}
+.prog-box{background:#11182e;border:1px solid #c9a86a;border-radius:16px;margin:0 5% 14px;padding:16px;text-align:center}
+.bar{height:12px;background:#1e293b;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:#c9a86a;width:0%}
+.card{background:#11182e;border:1px solid #2a3550;border-radius:16px;margin:0 5% 14px;padding:20px;cursor:pointer}
+.card h2{font-size:21px;margin-bottom:6px}
+.card p{color:#94a3b8;line-height:1.8;font-size:14px}
+.lessons{display:none;background:#0f172a;border:1px solid #2a3550;border-radius:12px;margin:0 5% 14px;padding:14px}
+.lessons.open{display:block}
+.unit{background:#1e293b;border-radius:10px;padding:12px;margin-bottom:10px}
+.unit b{color:#e8c87e;font-size:16px;display:block;margin-bottom:8px}
+.lesson{padding:10px 12px;background:#0a0f1e;border-radius:8px;margin-bottom:6px;font-size:14px;line-height:1.7;display:flex;gap:8px;align-items:center}
+.lesson.done{opacity:.55}
+.lesson.done .lt{text-decoration:line-through}
+.lt{flex:1}
+.chk{width:32px;height:32px;border-radius:50%;border:2px solid #c9a86a;background:transparent;color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
+.chk.on{background:#22c55e;border-color:#22c55e}
+.note-btn{background:#1e293b;border:1px solid #334155;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;flex-shrink:0}
+.note-box{display:none;background:#1e293b;border-radius:8px;padding:10px;margin:-2px 0 10px}
+.note-box.open{display:block}
+.note-box textarea{width:100%;background:#0a0f1e;border:1px solid #334155;color:#fff;padding:10px;border-radius:8px;font-family:Tahoma;min-height:60px}
+.note-box button{background:#c9a86a;color:#0a0f1e;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;margin-top:8px;cursor:pointer;font-family:Tahoma}
+.note-text{color:#e8c87e;font-size:12px;margin-top:6px}
+.btn-back{display:inline-block;margin:0 5% 14px;background:#1e293b;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;text-decoration:none}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px;line-height:1.8}
+footer b{color:#d4af6a}
+.clear{clear:both}
+</style>
+</head>
+<body>
+<nav><div class="logo">خسروية</div><div class="links"><a href="index.html">الرئيسية</a></div><div class="clear"></div></nav>
+<div class="header"><h1>المواد الشرعية 🕌</h1><p>العاشر - علمي<br>كبوس على المادة مشان تفتح دروسها</p></div>
+<div class="prog-box"><b>🏆 إنجازك</b><p id="mot">يلا بلش 💪</p><div class="bar"><i id="bar"></i></div><p id="pctText">خلصت 0 من 100</p></div>
+<a class="btn-back" href="index.html">← رجوع</a>
+
+<div class="card" onclick="toggle('fiqh')"><h2>⚖️ فقه</h2><p>فقه العبادات والمعاملات - كبوس لتفتح الدروس</p></div>
+<div id="fiqh" class="lessons"><div class="unit"><b>فقه العبادات</b>
+<div class="lesson" data-id="10-s-f-1"><span class="lt">الطهارة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-f-2"><span class="lt">الصلاة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-f-3"><span class="lt">الزكاة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-f-4"><span class="lt">الصوم</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-f-5"><span class="lt">الحج</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div>
+<div class="unit"><b>فقه المعاملات</b>
+<div class="lesson" data-id="10-s-f-6"><span class="lt">البيع</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-f-7"><span class="lt">الإجارة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-f-8"><span class="lt">الشركة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('usul')"><h2>📚 أصول فقه</h2><p>كبوس لتفتح الدروس</p></div>
+<div id="usul" class="lessons"><div class="unit"><b>أصول الفقه</b>
+<div class="lesson" data-id="10-s-u-1"><span class="lt">تعريف أصول الفقه</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-u-2"><span class="lt">الأدلة الشرعية</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-u-3"><span class="lt">القياس والاجتهاد</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('tajweed')"><h2>📖 تجويد</h2><p>تلاوة وتجويد - كبوس لتفتح الدروس</p></div>
+<div id="tajweed" class="lessons"><div class="unit"><b>التلاوة والتجويد</b>
+<div class="lesson" data-id="10-s-t-1"><span class="lt">أحكام النون الساكنة والتنوين</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-t-2"><span class="lt">أحكام الميم الساكنة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-t-3"><span class="lt">المدود</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-t-4"><span class="lt">أحكام الوقف والابتداء</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('quran')"><h2>📖 قرآن كريم</h2><p>تفسير وحفظ - كبوس لتفتح الدروس</p></div>
+<div id="quran" class="lessons"><div class="unit"><b>التفسير والحفظ</b>
+<div class="lesson" data-id="10-s-q-1"><span class="lt">سورة الفاتحة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-q-2"><span class="lt">سورة البقرة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-q-3"><span class="lt">سورة آل عمران</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-q-4"><span class="lt">سورة النساء</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('hadith')"><h2>📜 حديث شريف</h2><p>حديث ومصطلح - كبوس لتفتح الدروس</p></div>
+<div id="hadith" class="lessons"><div class="unit"><b>الأحاديث</b>
+<div class="lesson" data-id="10-s-h-1"><span class="lt">الحديث الأول</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-h-2"><span class="lt">الحديث الثاني</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-h-3"><span class="lt">الحديث الثالث</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-h-4"><span class="lt">الحديث الرابع</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div>
+<div class="unit"><b>مصطلح الحديث</b>
+<div class="lesson" data-id="10-s-h-5"><span class="lt">تعريف الحديث وأقسامه</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-h-6"><span class="lt">الحديث الصحيح والحسن والضعيف</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('aqeeda')"><h2>🕌 عقيدة</h2><p>أركان الإيمان - كبوس لتفتح الدروس</p></div>
+<div id="aqeeda" class="lessons"><div class="unit"><b>أركان الإيمان</b>
+<div class="lesson" data-id="10-s-a-1"><span class="lt">الإيمان بالله</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-a-2"><span class="lt">الإيمان بالملائكة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-a-3"><span class="lt">الإيمان بالكتب</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-a-4"><span class="lt">الإيمان بالرسل</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-a-5"><span class="lt">الإيمان باليوم الآخر</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-a-6"><span class="lt">الإيمان بالقدر</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('seera')"><h2>🌙 سيرة نبوية</h2><p>سيرة النبي ﷺ - كبوس لتفتح الدروس</p></div>
+<div id="seera" class="lessons"><div class="unit"><b>السيرة</b>
+<div class="lesson" data-id="10-s-se-1"><span class="lt">ولادة النبي ﷺ ونشأته</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-se-2"><span class="lt">البعثة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-se-3"><span class="lt">الهجرة</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-se-4"><span class="lt">الغزوات</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-se-5"><span class="lt">وفاة النبي ﷺ</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('hiwar')"><h2>💬 فن حوار</h2><p>كبوس لتفتح الدروس</p></div>
+<div id="hiwar" class="lessons"><div class="unit"><b>فن الحوار</b>
+<div class="lesson" data-id="10-s-hi-1"><span class="lt">آداب الحوار</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-hi-2"><span class="lt">الحوار في الإسلام</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div></div></div>
+
+<div class="card" onclick="toggle('ar')"><h2>📖 لغة عربية</h2><p>عربي - شرعي - كبوس لتفتح الدروس</p></div>
+<div id="ar" class="lessons"><div class="unit"><b>الوحدات</b>
+<div class="lesson" data-id="10-s-ar-1"><span class="lt">الوحدة الأولى</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note-text"></div></div>
+<div class="lesson" data-id="10-s-ar-2"><span class="lt">الوحدة الثانية</span><button class="note-btn" onclick="toggleNote(this)">📝 ملاحظة</button><button class="chk" onclick="check(this)">✓</button></div><div class="note-box"><textarea placeholder="اكتب ملاحظتك هون..."></textarea><button onclick="saveNote(this)">حفظ الملاحظة</button><div class="note

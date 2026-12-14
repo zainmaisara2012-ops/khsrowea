@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامجي 📚</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F97316">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#FFF7ED;padding:14px;color:#1C1917;padding-bottom:90px}
+h1{text-align:center;font-size:26px;margin:8px 0 2px}
+.sub{text-align:center;color:#78716C;margin:0 0 12px}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+input,select,textarea{width:100%;padding:13px;margin-bottom:10px;border-radius:12px;border:2px solid #E7E5E4;font-size:17px}
+textarea{min-height:70px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:19px;font-weight:bold;cursor:pointer;background:#F97316;color:#fff}
+.btn.green{background:#16A34A}
+.btn.dark{background:#1C1917}
+.count{background:#1C1917;color:#fff;border-radius:18px;padding:16px;text-align:center}
+.count b{font-size:32px;color:#FBBF24;display:block}
+.progress{height:14px;background:#E7E5E4;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#22C55E;width:0%;transition:.3s}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.days button{white-space:nowrap;padding:10px 14px;border:2px solid #E7E5E4;background:#fff;border-radius:20px;cursor:pointer;font-weight:bold}
+.days button.active{background:#1C1917;color:#fff}
+.item{background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:12px;margin-bottom:10px}
+.item.done{opacity:.6;background:#F0FDF4;border-color:#BBF7D0}
+.item b{font-size:18px}
+.item small{color:#78716C;display:block;margin:4px 0}
+.flex{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.flex button{flex:1;padding:10px;border:0;border-radius:10px;cursor:pointer;font-weight:bold;min-width:90px}
+.noteBox{background:#FEF9C3;border-radius:10px;padding:10px;margin-top:8px;font-size:15px;white-space:pre-wrap}
+.hide{display:none}
+.motivate{background:#ECFDF5;border:2px solid #86EFAC;border-radius:16px;padding:14px;text-align:center;font-size:18px;font-weight:bold;margin-bottom:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.topbar button{padding:8px 12px;border-radius:20px;border:0;background:#E7E5E4;cursor:pointer}
+.install{background:#1C1917;color:#fff;border-radius:14px;padding:12px;text-align:center;margin-bottom:12px}
+.install button{background:#FBBF24;border:0;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:6px}
+</style>
+</head>
+<body>
+
+<div id="nameScreen" class="card" style="margin-top:60px;text-align:center">
+  <h1>أهلا فيك 👋</h1>
+  <p>هاد برنامجك الخاص، من هون لآخر السنة</p>
+  <p style="color:#78716C">شو اسمك؟</p>
+  <input id="nameInput" placeholder="اكتب اسمك هون...">
+  <button class="btn" onclick="saveName()">بلش برنامجي 🚀</button>
+</div>
+
+<div id="app" class="hide">
+  <div id="installBar" class="install hide">حمل التطبيق على تلفونك 📱<br><button onclick="installApp()">تثبيت التطبيق</button></div>
+  <div class="topbar">
+    <h2 style="margin:0">أهلا <span id="userName"></span> 👋</h2>
+    <button onclick="changeName()">تغيير الاسم ✏️</button>
+  </div>
+  <p class="sub">عاشر علمي - شريعة | من اليوم لآخر السنة الدراسية</p>
+  <div id="motivateBox" class="motivate hide"></div>
+  <div class="count">
+    بقي لآخر السنة
+    <b id="left">...</b>
+    <span>هدفنا: نخلص السنة ونحنا مرتاحين</span>
+    <div class="progress"><div id="bar"></div></div>
+    <span id="progText"></span>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 10px">➕ شو رح تدرس؟ انت حط</h3>
+    <select id="subject">
+      <option>📖 قرآن وشريعة</option>
+      <option>📝 لغة عربية</option>
+      <option>🔢 رياضيات</option>
+      <option>⚡ فيزياء</option>
+      <option>🧪 كيمياء</option>
+      <option>🧬 علوم / أحياء</option>
+      <option>🇬🇧 انكليزي</option>
+      <option>🇫🇷 فرنسي</option>
+      <option>🌍 تاريخ وجغرافيا</option>
+      <option>✨ مادة تانية</option>
+    </select>
+    <input id="topic" placeholder="شو بالضبط؟ مثلاً: سورة يس، درس المعادلات...">
+    <select id="daySelect"></select>
+    <select id="time">
+      <option>⏰ الصبح</option>
+      <option>☀️ بعد الظهر</option>
+      <option>🌙 بالليل</option>
+      <option>🕐 بس 30 دقيقة</option>
+      <option>🕐 ساعة وحدة</option>
+    </select>
+    <button class="btn" onclick="addTask()">أضيف لبرنامجي ✅</button>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 10px">📅 أيامك</h3>
+    <div class="days" id="daysBar"></div>
+    <div id="list"></div>
+    <button class="btn green" onclick="addTodayPlan()" style="margin-top:10px">حطلي خطة جاهزة لليوم 💡</button>
+  </div>
+</div>
+
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBar').classList.remove('hide'); });
+function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert('من المتصفح، كبس على النقاط الثلاث فوق واختار "إضافة إلى الشاشة الرئيسية"'); } }
+
+let userName = localStorage.getItem('studentName');
+let tasks = JSON.parse(localStorage.getItem('myTasks') || '[]');
+let currentDay = new Date().toISOString().slice(0,10);
+let endDate = new Date(2027, 5, 15);
+let today = new Date(); today.setHours(0,0,0,0);
+let diff = Math.max(0, Math.ceil((endDate - today)/86400000));
+document.getElementById('left').textContent = diff + ' يوم';
+let motivatesLesson = ["عاش! خلصت درس، انت أقوى من مبارح 💪","برافو! خطوة صغيرة، بس قربتك كتير من النجاح 🔥","شايف؟ لما بلشت طلع سهل! كمل 🔥","ممتاز! لا توقف هون، ضل درس واحد وبتخلص اليوم ✨","انت عم تعمل شي كتير ناس ما بتقدر تعملو، عم تدرس وانت لحالك. فخور فيك 👏"];
+let motivatesDay = ["🎉 خلصت كل دروس اليوم! انت بطل اليوم، ارتاح وانت مرتاح الضمير","🔥 يوم كامل خلصتو! هيك بتنبنى السنة كلها، يوم ورا يوم","🏆 ما حدا بيقدر يوقفك هلأ! بكرا يوم جديد ونجاح جديد","💪 تعبت اليوم، بس هاد التعب رح يصير فرحة يوم النتائج"];
+function checkName(){ if(userName){ document.getElementById('nameScreen').classList.add('hide'); document.getElementById('app').classList.remove('hide'); document.getElementById('userName').textContent=userName; buildDays(); render(); } }
+function saveName(){ let v=document.getElementById('nameInput').value.trim(); if(!v) return alert('اكتب اسمك بالأول'); localStorage.setItem('studentName',v); userName=v; checkName(); showMotivate('أهلا فيك يا '+v+' ❤️ بلشنا! أول خطوة عملتها، الباقي سهل'); }
+function changeName(){ let v=prompt('شو اسمك الجديد؟',userName); if(v){ localStorage.setItem('studentName',v); userName=v; document.getElementById('userName').textContent=v; } }
+function showMotivate(text){ let b=document.getElementById('motivateBox'); b.textContent=text; b.classList.remove('hide'); window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>b.classList.add('hide'),6000); }
+function getDays(){ let arr=[]; for(let i=0;i<=diff;i++){ let d=new Date(today); d.setDate(today.getDate()+i); arr.push(d);} return arr; }
+function fmt(d){ return d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'numeric'}); }
+function buildDays(){ let days=getDays(); document.getElementById('daySelect').innerHTML=days.map(d=>`<option value="${d.toISOString().slice(0,10)}">${fmt(d)}</option>`).join(''); document.getElementById('daysBar').innerHTML=days.map(d=>{ let v=d.toISOString().slice(0,10); let isToday=v===new Date().toISOString().slice(0,10); return `<button class="${v===currentDay?'active':''}" onclick="setDay('${v}')">${isToday?'اليوم • ':''}${fmt(d)}</button>`; }).join(''); }
+function setDay(v){ currentDay=v; buildDays(); render(); }
+function addTask(){ let subject=document.getElementById('subject').value; let topic=document.getElementById('topic').value.trim(); let day=document.getElementById('daySelect').value; let time=document.getElementById('time').value; if(!topic) return alert('اكتب شو رح تدرس بالضبط'); tasks.push({subject,topic,day,time,done:false,note:''}); localStorage.setItem('myTasks',JSON.stringify(tasks)); document.getElementById('topic').value=''; currentDay=day; buildDays(); render(); }
+function addTodayPlan(){ let d=currentDay; let preset=[{subject:'📖 قرآن وشريعة',topic:'راجع سورة وحدة + معانيها',time:'🕐 ساعة وحدة'},{subject:'🔢 رياضيات',topic:'حل 5 تمارين',time:'🕐 ساعة وحدة'},{subject:'🇬🇧 انكليزي',topic:'حفظ 10 كلمات + قراءة نص',time:'🕐 بس 30 دقيقة'}]; preset.forEach(p=>tasks.push({...p,day:d,done:false,note:''})); localStorage.setItem('myTasks',JSON.stringify(tasks)); render(); }
+function render(){ let list=document.getElementById('list'); let dayTasks=tasks.filter(t=>t.day===currentDay); let doneCount=tasks.filter(t=>t.done).length; let pct=tasks.length?Math.round(doneCount/tasks.length*100):0; document.getElementById('bar').style.width=pct+'%'; document.getElementById('progText').textContent=`خلصت ${pct}% من خطتك - ${doneCount} من ${tasks.length}`; if(dayTasks.length===0) return list.innerHTML='<p style="color:#999">لسا ما حطيت شي لهاد اليوم. حط أول مهمة فوق 👆</p>'; list.innerHTML=dayTasks.map(t=>{ let idx=tasks.indexOf(t); return `<div class="item ${t.done?'done':''}"><b>${t.subject}</b><small>📌 ${t.topic}<br>⏰ ${t.time}</small>${t.note?`<div class="noteBox">📝 ملاحظتي: ${t.note}</div>`:''}<div class="flex"><button style="background:#22C55E;color:#fff" onclick="toggle(${idx})">${t.done?'رجعو ↩️':'خلصت الدرس ✅'}</button><button style="background:#FDE68A" onclick="addNote(${idx})">ملاحظة 📝</button><button style="background:#FEE2E2" onclick="del(${idx})">حذف 🗑️</button></div></div>`; }).join(''); }
+function toggle(i){ let wasDone=tasks[i].done; tasks[i].done=!tasks[i].done; localStorage.setItem('myTasks',JSON.stringify(tasks)); render(); if(!wasDone){ showMotivate(motivatesLesson[Math.floor(Math.random()*motivatesLesson.length)]); let dayTasks=tasks.filter(t=>t.day===currentDay); if(dayTasks.length>0 && dayTasks.every(t=>t.done)){ setTimeout(()=>{ showMotivate(motivatesDay[Math.floor(Math.random()*motivatesDay.length)]); },2500); } } }
+function addNote(i){ let old=tasks[i].note||''; let v=prompt('اكتب ملاحظتك هون:',old); if(v!==null){ tasks[i].note=v; localStorage.setItem('myTasks',JSON.stringify(tasks)); render(); } }
+function del(i){ if(confirm('متأكد بدك تحذف هاد الدرس؟')){ tasks.splice(i,1); localStorage.setItem('myTasks',JSON.stringify(tasks)); render(); } }
+checkName();
+</script>
+</body>
+</html>

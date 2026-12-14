@@ -1,0 +1,18 @@
+{
+  "name": "برنامجي - دراسة",
+  "short_name": "برنامجي",
+  "description": "برنامج دراسة من اليوم لآخر السنة، بيشتغل بدون نت",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#FFF7ED",
+  "theme_color": "#F97316",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
